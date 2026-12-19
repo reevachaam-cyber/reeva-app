@@ -36,6 +36,7 @@ button{font:inherit;padding:12px 22px;border-radius:12px;border:2px solid #00387
   var KEY = g('k'), VIEW = g('v'), HSEL = g('h'), SEC = g('s');
   var HOME = { manager: 'minbox', ceo: 'mceo', admin: 'minbox', owner: 'ohome' };
   var GD = /^\d{4}-\d{2}-\d{2}$/.test(g('d')) ? g('d') : '';
+  var GT = g('tab') === 'prep' ? 'prep' : '', GE = Math.max(0, Math.round(Number(g('e')) || 0)); // ED1: ส่งต่อแท็บ+แถวที่จะแก้ (ปุ่ม ✏️ แก้ ของลูกบ้าน)
   var root = document.getElementById('rv');
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -362,7 +363,7 @@ button{font:inherit;padding:12px 22px;border-radius:12px;border:2px solid #00387
   function boot(html, role) {
     var vw = VIEW || HOME[role] || 'mjobs';
     var pre = '<script>var KEY=' + JSON.stringify(KEY) + ';var VIEW=' + JSON.stringify(vw) + ';var HSEL=' + JSON.stringify(HSEL) +
-      ';var SEC=' + JSON.stringify(SEC) + ';var GD=' + JSON.stringify(GD) + ';var ROLE=' + JSON.stringify(role || '') + ';window.REEVA_T0=' + T0 + ';<\/script>';
+      ';var SEC=' + JSON.stringify(SEC) + ';var GD=' + JSON.stringify(GD) + ';var GT=' + JSON.stringify(GT) + ';var GE=' + JSON.stringify(GE) + ';var ROLE=' + JSON.stringify(role || '') + ';window.REEVA_T0=' + T0 + ';<\/script>';
     var out = html.replace('<base target="_top">', function (m) { return m + pre; });
     document.open(); document.write(out); document.close();
     dgRedraw();
